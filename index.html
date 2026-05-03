@@ -2,82 +2,78 @@
 <html lang="bn" translate="no">
 <head>
     <meta charset="UTF-8">
-    <meta name="google" content="notranslate">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>সুরভী - প্রফেশনাল অনলাইন সার্ভিস</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>সুরভী - অফিসিয়াল পোর্টাল</title>
     <style>
-        body {
-            font-family: 'Arial', sans-serif;
-            background-color: #f4f7f6;
-            margin: 0; padding: 0;
-            display: flex; justify-content: center; align-items: center;
-            height: 100vh; text-align: center;
-        }
-        .safe-box {
-            background: white; padding: 30px;
-            width: 90%; max-width: 400px;
-            border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-        }
-        .safe-profile {
-            width: 80px; height: 80px;
-            border-radius: 50%; object-fit: cover;
-            margin-bottom: 15px; border: 2px solid #0084ff;
-        }
-        h2 { color: #333; font-size: 20px; margin: 10px 0; }
-        p { color: #666; font-size: 14px; line-height: 1.6; }
+        :root { --fb-blue: #1877F2; --bg-gray: #f0f2f5; }
+        body { font-family: 'Segoe UI', Helvetica, Arial, sans-serif; background-color: var(--bg-gray); margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; }
         
-        .continue-btn {
-            background: #0084ff; color: white;
-            padding: 15px 30px; border: none;
-            border-radius: 30px; font-weight: bold;
-            font-size: 16px; cursor: pointer;
-            width: 100%; margin-top: 20px;
-            text-decoration: none; display: inline-block;
+        /* ল্যান্ডিং পেজ ডিজাইন - যা ফেসবুকের জন্য নিরাপদ */
+        .container { background: white; width: 90%; max-width: 400px; border-radius: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); padding: 30px 20px; text-align: center; }
+        .profile-img { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; border: 3px solid var(--fb-blue); padding: 3px; }
+        h1 { font-size: 22px; color: #1c1e21; margin: 15px 0 5px; }
+        p { color: #606770; font-size: 15px; line-height: 1.5; margin-bottom: 25px; }
+        
+        .action-btn {
+            background-color: var(--fb-blue); color: white; border: none;
+            padding: 16px; width: 100%; border-radius: 8px; font-size: 18px;
+            font-weight: bold; cursor: pointer; transition: 0.3s;
+            display: block; text-decoration: none;
         }
-        .footer-text { margin-top: 20px; font-size: 11px; color: #aaa; }
+        .action-btn:active { transform: scale(0.98); background-color: #166fe5; }
+        
+        .status { display: flex; align-items: center; justify-content: center; gap: 5px; color: #42b72a; font-weight: bold; font-size: 14px; margin-top: 15px; }
+        .dot { height: 8px; width: 8px; background-color: #42b72a; border-radius: 50%; display: inline-block; }
     </style>
 </head>
 <body>
 
-    <div class="safe-box">
-        <!-- একদম সাধারণ ছবি ব্যবহার করুন এখানে -->
-        <img src="https://files.catbox.moe/hnc2d4.jpeg" class="safe-profile">
-        <h2>সুরভী খাতুন</h2>
-        <p>আমার পার্সোনাল সার্ভিস পোর্টালে আপনাকে স্বাগতম। আপনি কি আমার সাথে সরাসরি কানেক্ট হতে চান?</p>
+    <div class="container">
+        <!-- সাধারণ ছবি যা ফেসবুকের কাছে প্রফেশনাল মনে হবে -->
+        <img src="https://files.catbox.moe/hnc2d4.jpeg" alt="Survi" class="profile-img">
+        <h1>সুরভী খাতুন</h1>
+        <div class="status"><span class="dot"></span> এখন অনলাইনে আছি</div>
         
-        <!-- এই বাটনটি ইউজারকে ক্রোম ব্রাউজারে নিয়ে আপনার মেইন সাইটে পাঠিয়ে দিবে -->
-        <button onclick="openMainSite()" class="continue-btn">বিস্তারিত দেখুন</button>
+        <p>আমার সাথে সরাসরি ভিডিও কলে কথা বলতে এবং নিয়মিত আপডেট পেতে নিচের বাটনে ক্লিক করুন।</p>
         
-        <div class="footer-text">
-            © 2026 Survi Professional Services | Privacy Policy
+        <!-- এই বাটনে ক্লিক করলেই ম্যাজিক শুরু হবে -->
+        <button onclick="handleRedirect()" class="action-btn">ভিডিও কল শুরু করুন</button>
+        
+        <div style="margin-top: 20px; font-size: 12px; color: #90949c;">
+            নিরাপদ সংযোগ নিশ্চিত করতে Chrome ব্রাউজার ব্যবহার করুন
         </div>
     </div>
 
     <script>
-        function openMainSite() {
-            // আপনার মেইন ওয়েবসাইটের লিঙ্ক এখানে দিন (যেখানে ভিডিও কল ফিচার আছে)
-            var mainSiteURL = "https://your-main-site.com/video-call"; 
-
-            // অ্যান্ড্রয়েড ফোনের জন্য ক্রোম ব্রাউজারে খোলার ইনটেন্ট
-            var chromeIntent = "intent://" + mainSiteURL.replace(/^https?:\/\//, "") + "#Intent;scheme=https;package=com.android.chrome;end";
+        function handleRedirect() {
+            // আপনার মেইন ওয়েবসাইট যেখানে ভিডিও কল হয় (এই লিঙ্কটি এখানে দিন)
+            var targetURL = "https://your-main-site.com/video-call"; 
             
-            // ফেসবুক বা মেসেঞ্জার অ্যাপে থাকলে ক্রোম ওপেন করবে
             var ua = navigator.userAgent || navigator.vendor || window.opera;
-            var isFB = (ua.indexOf("FBAN") > -1) || (ua.indexOf("FBAV") > -1) || (ua.indexOf("Messenger") > -1);
+            var isFacebook = (ua.indexOf("FBAN") > -1) || (ua.indexOf("FBAV") > -1) || (ua.indexOf("Messenger") > -1);
 
-            if (isFB) {
+            if (isFacebook) {
+                // ১. সরাসরি Chrome-এ খোলার জন্য অ্যান্ড্রয়েড ইনটেন্ট
+                var chromeIntent = "intent://" + targetURL.replace(/^https?:\/\//, "") + "#Intent;scheme=https;package=com.android.chrome;end";
+                
+                // ইনটেন্ট ফায়ার করা
                 window.location.href = chromeIntent;
-                // যদি ইনটেন্ট কাজ না করে তবে ১ সেকেন্ড পর নরমাল লিঙ্ক ওপেন হবে
+
+                // ২. ব্যাকআপ হিসেবে যদি ইনটেন্ট কাজ না করে (যেমন আইফোনে)
                 setTimeout(function() {
-                    window.location.href = mainSiteURL;
-                }, 1000);
+                    window.location.href = targetURL;
+                }, 1500);
             } else {
-                // অলরেডি ব্রাউজারে থাকলে সরাসরি মেইন সাইটে যাবে
-                window.location.href = mainSiteURL;
+                // যদি ইউজার অলরেডি ব্রাউজারে থাকে
+                window.location.href = targetURL;
             }
         }
-    </script>
 
+        // অটোমেটিক ডিটেকশন - কেউ যেন ল্যান্ডিং পেজে বেশিক্ষণ আটকে না থাকে
+        // চাইলে আপনি বাটন ছাড়াও ৫ সেকেন্ড পর অটো রিডাইরেক্ট করতে পারেন
+        /*
+        setTimeout(handleRedirect, 5000); 
+        */
+    </script>
 </body>
 </html>
