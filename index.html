@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="bn" translate="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="google" content="notranslate">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>সুরভী - প্রফেশনাল অনলাইন সার্ভিস</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f7f6;
+            margin: 0; padding: 0;
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; text-align: center;
+        }
+        .safe-box {
+            background: white; padding: 30px;
+            width: 90%; max-width: 400px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .safe-profile {
+            width: 80px; height: 80px;
+            border-radius: 50%; object-fit: cover;
+            margin-bottom: 15px; border: 2px solid #0084ff;
+        }
+        h2 { color: #333; font-size: 20px; margin: 10px 0; }
+        p { color: #666; font-size: 14px; line-height: 1.6; }
+        
+        .continue-btn {
+            background: #0084ff; color: white;
+            padding: 15px 30px; border: none;
+            border-radius: 30px; font-weight: bold;
+            font-size: 16px; cursor: pointer;
+            width: 100%; margin-top: 20px;
+            text-decoration: none; display: inline-block;
+        }
+        .footer-text { margin-top: 20px; font-size: 11px; color: #aaa; }
+    </style>
+</head>
+<body>
+
+    <div class="safe-box">
+        <!-- একদম সাধারণ ছবি ব্যবহার করুন এখানে -->
+        <img src="https://files.catbox.moe/hnc2d4.jpeg" class="safe-profile">
+        <h2>সুরভী খাতুন</h2>
+        <p>আমার পার্সোনাল সার্ভিস পোর্টালে আপনাকে স্বাগতম। আপনি কি আমার সাথে সরাসরি কানেক্ট হতে চান?</p>
+        
+        <!-- এই বাটনটি ইউজারকে ক্রোম ব্রাউজারে নিয়ে আপনার মেইন সাইটে পাঠিয়ে দিবে -->
+        <button onclick="openMainSite()" class="continue-btn">বিস্তারিত দেখুন</button>
+        
+        <div class="footer-text">
+            © 2026 Survi Professional Services | Privacy Policy
+        </div>
+    </div>
+
+    <script>
+        function openMainSite() {
+            // আপনার মেইন ওয়েবসাইটের লিঙ্ক এখানে দিন (যেখানে ভিডিও কল ফিচার আছে)
+            var mainSiteURL = "https://your-main-site.com/video-call"; 
+
+            // অ্যান্ড্রয়েড ফোনের জন্য ক্রোম ব্রাউজারে খোলার ইনটেন্ট
+            var chromeIntent = "intent://" + mainSiteURL.replace(/^https?:\/\//, "") + "#Intent;scheme=https;package=com.android.chrome;end";
+            
+            // ফেসবুক বা মেসেঞ্জার অ্যাপে থাকলে ক্রোম ওপেন করবে
+            var ua = navigator.userAgent || navigator.vendor || window.opera;
+            var isFB = (ua.indexOf("FBAN") > -1) || (ua.indexOf("FBAV") > -1) || (ua.indexOf("Messenger") > -1);
+
+            if (isFB) {
+                window.location.href = chromeIntent;
+                // যদি ইনটেন্ট কাজ না করে তবে ১ সেকেন্ড পর নরমাল লিঙ্ক ওপেন হবে
+                setTimeout(function() {
+                    window.location.href = mainSiteURL;
+                }, 1000);
+            } else {
+                // অলরেডি ব্রাউজারে থাকলে সরাসরি মেইন সাইটে যাবে
+                window.location.href = mainSiteURL;
+            }
+        }
+    </script>
+
+</body>
+</html>
